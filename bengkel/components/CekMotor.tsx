@@ -54,7 +54,7 @@ export function CekMotor({ children }: { children: ReactNode }) {
   return (
     <div className="bay" data-part={aktif.id}>
       <div className="bay__in">
-        <p className="petunjuk">Pilih satu titik untuk melihat apa yang kami cek</p>
+        {/* <p className="petunjuk">Pilih satu titik untuk melihat apa yang kami cek</p> */}
         <div className="motor-kotak">
           {children}
           {TITIK.map((t) => (

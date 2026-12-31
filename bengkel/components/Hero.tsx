@@ -18,9 +18,9 @@ export function Hero() {
         </CekMotor>
         <div className="ajak" id="ajak-hero">
           <TombolUtama>Booking servis</TombolUtama>
-          <p>
+          {/* <p>
             <b>Cek awal gratis.</b> Batal sebelum dikerjakan tidak dikenai biaya.
-          </p>
+          </p> */}
         </div>
       </div>
     </section>

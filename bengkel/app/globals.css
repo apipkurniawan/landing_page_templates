@@ -1,4 +1,4 @@
-/* Token mengikuti bengkel/design.md. Font dimuat di layout.tsx. */
+/* Font dimuat di layout.tsx. */
 :root {
   --ink: #0B0B0C;  --white: #FFF;     --bone: #F6F4F1;
   --lime: #D8FF3D; --lime-deep: #5E7700;
@@ -167,8 +167,8 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
 .merek { background: #fff; padding: 8px 0 44px; }
 .merek .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 36px; }
 .merek p { color: var(--lt2); font-size: 15.5px; }
-.merek ul { display: flex; flex-wrap: wrap; gap: 8px 40px; }
-.merek li { font-size: 21px; font-weight: 600; letter-spacing: -.03em; color: var(--g700); }
+.merek ul { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 44px; }
+.merek img { display: block; }
 
 /* Surat */
 .surat { position: relative; overflow: hidden; max-width: 780px; margin: 0 auto; padding: 56px 60px 44px; border-radius: 26px; background: var(--paper); box-shadow: 0 0 0 1px rgba(11,11,12,.07), 0 34px 60px -44px rgba(40,36,20,.55); }
@@ -349,7 +349,7 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
   .layanan { grid-template-columns: 1fr 1fr; }
   .hitung { grid-template-columns: 1fr; }
   .merek .wrap { flex-direction: column; }
-  .merek ul { justify-content: center; }
+  .merek ul { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 28px 40px; width: 100%; max-width: 560px; }
   .bento article { grid-column: 1 / -1; }
   .papan { gap: 34px 20px; }
   .kertas.kertas { margin: 0; }
@@ -386,8 +386,8 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
   .cta i { position: absolute; right: 8px; width: 48px; height: 48px; border-radius: 14px; }
   .struk .cta { justify-content: center; padding-left: 14px; }
 
-  .merek ul { gap: 6px 26px; }
-  .merek li { font-size: 19px; }
+  .merek ul { gap: 26px 20px; max-width: 400px; }
+  .merek img { zoom: .75; }
   .surat { padding: 38px 22px 28px; border-radius: 22px; }
   .surat dl { grid-template-columns: 1fr; }
 
@@ -441,6 +441,8 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
 @media (max-width: 374px) {
   .btn-2 { display: none; }
   .mbar small { display: none; }
+  .merek ul { column-gap: 12px; }
+  .merek img { zoom: .64; }
 }
 
 @media (prefers-reduced-motion: reduce) {
