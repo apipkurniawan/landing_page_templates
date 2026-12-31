@@ -1,0 +1,71 @@
+.stok {
+  --tinta: #1C1A17; --redup: #6B655C; --garis: #E8E3DA; --oker: #B8620A; --bahaya: #B42318;
+  display: grid; grid-template-columns: 216px 1fr; min-height: calc(100dvh - var(--pita)); background: #FAF8F4; color: var(--tinta);
+}
+.stok :focus-visible { outline: 3px solid var(--oker); outline-offset: 2px; }
+.stok nav { padding: 28px 16px; background: var(--tinta); color: #CFC8BC; }
+.s-logo { display: block; padding: 0 12px 24px; font-size: 18px; letter-spacing: -.02em; color: #fff; }
+.stok nav li { padding: 11px 12px; border-radius: 12px; }
+.stok nav [aria-current] { background: #FFC55C; color: var(--tinta); font-weight: 600; }
+.s-isi { padding: 28px 34px 34px; min-width: 0; }
+.stok h1 { font-size: 34px; font-weight: 600; letter-spacing: -.045em; line-height: 1.1; }
+.stok h1 span { color: var(--oker); }
+.s-atas { display: grid; grid-template-columns: 250px 1fr; gap: 14px; margin-top: 20px; }
+.s-angka { display: grid; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--garis); }
+.s-angka div { padding: 13px 20px; }
+.s-angka div + div { border-top: 1px solid var(--garis); }
+.s-angka dt { font-size: 14px; color: var(--redup); }
+.s-angka dd { font-size: 23px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.s-grafik { margin: 0; padding: 16px 20px 14px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--garis); }
+.s-grafik figcaption { font-weight: 600; }
+.s-grafik ul { display: grid; grid-template-columns: repeat(7, 1fr); height: 156px; margin-top: 22px; background: linear-gradient(var(--garis) 1px, transparent 1px) 0 0 / 100% 66px no-repeat, linear-gradient(var(--garis), var(--garis)) 0 132px / 100% 1px no-repeat; }
+.s-grafik li { position: relative; display: grid; grid-template-rows: 132px 24px; justify-items: center; align-items: end; outline-offset: -2px; }
+.s-batang { position: relative; width: 24px; border-radius: 4px 4px 0 0; background: var(--oker); }
+.s-batang b { position: absolute; left: 50%; bottom: 100%; translate: -50% -2px; font-size: 13px; }
+.s-grafik small { align-self: center; font-size: 13px; color: var(--redup); }
+.s-tip { position: absolute; z-index: 1; left: 50%; top: -20px; translate: -50% 0; padding: 5px 11px; border-radius: 9px; background: var(--tinta); color: #fff; font-size: 13px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.s-grafik li:is(:hover, :focus-visible) .s-tip { opacity: 1; }
+.s-grafik li:last-child .s-tip { left: auto; right: 0; translate: 0; }
+.s-saring { display: flex; gap: 10px; margin: 20px 0 6px; }
+.s-saring label { flex: 1; }
+.s-saring input { width: 100%; height: 46px; padding: 0 16px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--garis); }
+.s-saring input::placeholder { color: var(--redup); }
+.s-saring button { height: 46px; padding: 0 18px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--garis); font-weight: 500; }
+.s-saring [aria-pressed=true] { background: var(--tinta); color: #fff; }
+.stok table { width: 100%; border-collapse: collapse; }
+.stok th { padding: 10px 8px; font-size: 14px; font-weight: 400; text-align: left; color: var(--redup); }
+.stok td { height: 54px; padding: 4px 8px; border-top: 1px solid var(--garis); font-variant-numeric: tabular-nums; }
+.stok td:last-child { text-align: right; }
+.stok td b { font-weight: 600; }
+.stok td small { margin-left: 8px; font-size: 13.5px; color: var(--redup); }
+.s-kurang { color: var(--bahaya); font-weight: 600; }
+.s-kurang svg { display: inline-block; width: 15px; margin-right: 6px; vertical-align: -2px; }
+.stok td small { font-weight: 400; }
+.stok td button { height: 38px; padding: 0 16px; border-radius: 12px; background: #FFC55C; font-weight: 600; }
+.stok td button:disabled { background: none; color: var(--redup); font-weight: 400; cursor: default; }
+.s-cukup { padding: 0 16px; color: var(--redup); }
+.s-kosong { padding: 22px 8px; color: var(--redup); }
+@media (max-width: 820px) {
+  .stok { display: block; }
+  .stok nav { padding: 14px 18px; }
+  .stok nav ul { display: none; }
+  .s-logo { padding: 0; }
+  .s-isi { padding: 22px 18px 40px; }
+  .stok h1 { font-size: 30px; }
+  .s-atas { grid-template-columns: 1fr; gap: 10px; }
+  .s-angka { grid-template-columns: 1fr 1fr; }
+  .s-angka div:first-child { grid-column: 1 / -1; }
+  .s-angka div:last-child { border-left: 1px solid var(--garis); }
+  .s-angka div { padding: 11px 16px; }
+  .s-grafik { padding: 14px 14px 10px; }
+  .s-saring button { padding: 0 14px; white-space: nowrap; }
+  .stok td button, .s-kurang small { white-space: nowrap; }
+  .stok td:first-child { width: 46%; }
+  .s-saring input { font-size: 16px; }
+  .stok thead, .stok td:nth-child(2) { display: none; }
+  .stok td { height: 62px; }
+  .stok td:first-child { padding-left: 0; }
+  .stok td:last-child { padding-right: 0; }
+  .stok td small { display: block; margin: 0; }
+  .stok td button { height: 44px; padding: 0 12px; }
+}

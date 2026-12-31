@@ -1,0 +1,50 @@
+.klinik {
+  --biru: #1F5EFF; --tua: #10235C; --redup: #56658F; --muda: #EDF3FF;
+  display: grid; grid-template-columns: minmax(0, 720px) 340px; gap: 32px; justify-content: center; align-items: start;
+  min-height: calc(100dvh - var(--pita)); padding: 44px 32px; background: var(--muda); color: var(--tua);
+}
+.klinik :focus-visible { outline: 3px solid var(--tua); outline-offset: 2px; }
+.klinik h1 { font-size: 40px; font-weight: 700; letter-spacing: -.045em; line-height: 1.05; }
+.klinik h2 { margin: 26px 0 12px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.kl-dokter { display: grid; gap: 10px; margin-top: 22px; }
+.kl-dokter button { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 26px; background: #fff; text-align: left; transition: background .2s, color .2s; }
+.kl-dokter svg { flex: none; width: 74px; }
+.kl-dokter button > span > * { display: block; }
+.kl-dokter b { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.kl-dokter small { font-size: 14px; color: var(--redup); }
+.kl-dokter [aria-pressed=true] { background: var(--biru); color: #fff; }
+.kl-dokter [aria-pressed=true] small { color: #DCE8FF; }
+.kl-hari { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.kl-hari button { padding: 12px 0; border-radius: 20px; background: #fff; }
+.kl-hari span { display: block; font-size: 14px; color: var(--redup); }
+.kl-hari b { font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+.kl-hari [aria-pressed=true] { background: var(--tua); color: #fff; }
+.kl-hari [aria-pressed=true] span { color: #C9D6FF; }
+.kl-jam { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kl-jam button { height: 50px; border-radius: 16px; background: #fff; font-weight: 600; }
+.kl-jam [aria-pressed=true] { background: var(--tua); color: #fff; }
+.kl-jam :disabled { background: none; box-shadow: inset 0 0 0 1.5px #CFDCF8; color: #6B79A1; font-weight: 400; text-decoration: line-through; cursor: default; }
+.kl-ringkas { position: sticky; top: 24px; margin-top: 66px; padding: 24px; border-radius: 28px; background: #fff; }
+.kl-ringkas b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.kl-ringkas span { color: var(--redup); }
+.kl-ringkas button { width: 100%; height: 60px; margin-top: 22px; border-radius: 20px; background: var(--biru); color: #fff; font-size: 17px; font-weight: 700; }
+.tiket-saja { display: grid; grid-template-columns: minmax(0, 420px); align-items: center; }
+.tiket { padding: 34px 30px 28px; border-radius: 32px; background: #fff; text-align: center; }
+.tiket h1 { font-size: 26px; letter-spacing: -.03em; }
+.tiket .nomor { margin: 18px 0; padding: 22px 0; border-block: 2px dashed #CFDCF8; font-size: 78px; font-weight: 700; line-height: 1; letter-spacing: -.05em; color: var(--biru); }
+.tiket dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; text-align: left; }
+.tiket dt { color: var(--redup); }
+.tiket dd { text-align: right; font-weight: 600; }
+.kl-kedua { width: 100%; height: 54px; margin-top: 24px; border-radius: 18px; background: var(--muda); font-weight: 600; }
+@media (max-width: 820px) {
+  .klinik { display: block; padding: 26px 18px 150px; }
+  .klinik h1 { font-size: 32px; }
+  .kl-dokter { margin-top: 18px; gap: 8px; }
+  .kl-dokter button { padding: 10px; }
+  .kl-dokter svg { width: 66px; }
+  .klinik h2 { margin: 20px 0 10px; }
+  .kl-ringkas { position: fixed; inset: auto 0 0; top: auto; margin: 0; padding: 16px 18px 28px; border-radius: 28px 28px 0 0; box-shadow: 0 -20px 40px -26px rgba(16,35,92,.5); }
+  .kl-ringkas b { font-size: 17px; }
+  .kl-ringkas button { height: 56px; margin-top: 12px; }
+  .klinik.tiket-saja { display: grid; padding-bottom: 26px; }
+}
