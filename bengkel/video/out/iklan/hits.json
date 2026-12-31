@@ -1,0 +1,307 @@
+[
+ {
+  "beat": 0,
+  "t": -0.0001,
+  "label": "judul pembuka",
+  "sfx": "thud"
+ },
+ {
+  "beat": 1,
+  "t": 0.4687,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 2.25,
+  "t": 1.0547,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 3.25,
+  "t": 1.5236,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 4,
+  "t": 1.8752,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 4.5,
+  "t": 2.1096,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 5,
+  "t": 2.344,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 5.5,
+  "t": 2.5784,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 5.875,
+  "t": 2.7542,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 6.25,
+  "t": 2.93,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 6.625,
+  "t": 3.1058,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 7,
+  "t": 3.2817,
+  "label": "baris nota",
+  "sfx": "type",
+  "opts": {
+   "len": 0.16,
+   "n": 4
+  }
+ },
+ {
+  "beat": 4.5,
+  "t": 2.1096,
+  "label": "kok jadi segini",
+  "sfx": "impact",
+  "opts": {
+   "gain": 0.35
+  }
+ },
+ {
+  "beat": 8,
+  "t": 3.7505,
+  "label": "motor masuk",
+  "sfx": "impact"
+ },
+ {
+  "beat": 8.4,
+  "t": 3.938,
+  "label": "rem",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 0.4,
+   "from": 2600,
+   "to": 500
+  }
+ },
+ {
+  "beat": 10,
+  "t": 4.6881,
+  "label": "oli",
+  "sfx": "tok",
+  "opts": {
+   "pitch": "D5"
+  }
+ },
+ {
+  "beat": 11,
+  "t": 5.157,
+  "label": "busi",
+  "sfx": "tok",
+  "opts": {
+   "pitch": "F#5"
+  }
+ },
+ {
+  "beat": 12,
+  "t": 5.6258,
+  "label": "rantai",
+  "sfx": "tok",
+  "opts": {
+   "pitch": "A5"
+  }
+ },
+ {
+  "beat": 13,
+  "t": 6.0946,
+  "label": "rem depan",
+  "sfx": "tok",
+  "opts": {
+   "pitch": "B5"
+  }
+ },
+ {
+  "beat": 14,
+  "t": 6.5634,
+  "label": "lampu",
+  "sfx": "tok",
+  "opts": {
+   "pitch": "D6"
+  }
+ },
+ {
+  "beat": 15.5,
+  "t": 7.2667,
+  "label": "sorot lampu",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 0.7,
+   "from": 400,
+   "to": 3200
+  }
+ },
+ {
+  "beat": 16,
+  "t": 7.5011,
+  "label": "panel masuk",
+  "sfx": "thud"
+ },
+ {
+  "beat": 18,
+  "t": 8.4387,
+  "label": "ketuk",
+  "sfx": "pop",
+  "opts": {
+   "pitch": "A5"
+  }
+ },
+ {
+  "beat": 19,
+  "t": 8.9075,
+  "label": "ketuk",
+  "sfx": "pop",
+  "opts": {
+   "pitch": "B5"
+  }
+ },
+ {
+  "beat": 20,
+  "t": 9.3764,
+  "label": "ketuk",
+  "sfx": "pop",
+  "opts": {
+   "pitch": "D6"
+  }
+ },
+ {
+  "beat": 20.75,
+  "t": 9.728,
+  "label": "struk naik",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 0.45,
+   "from": 500,
+   "to": 2400
+  }
+ },
+ {
+  "beat": 22,
+  "t": 10.314,
+  "label": "total",
+  "sfx": "bell",
+  "opts": {
+   "pitch": "D6"
+  }
+ },
+ {
+  "beat": 24,
+  "t": 11.2517,
+  "label": "matic",
+  "sfx": "thud"
+ },
+ {
+  "beat": 25,
+  "t": 11.7205,
+  "label": "bebek",
+  "sfx": "thud"
+ },
+ {
+  "beat": 26,
+  "t": 12.1893,
+  "label": "sport",
+  "sfx": "thud"
+ },
+ {
+  "beat": 27.5,
+  "t": 12.8926,
+  "label": "kubah naik",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 0.6,
+   "from": 300,
+   "to": 1800
+  }
+ },
+ {
+  "beat": 28,
+  "t": 13.127,
+  "label": "logo mengunci",
+  "sfx": "impact"
+ },
+ {
+  "beat": 29,
+  "t": 13.5958,
+  "label": "ajakan",
+  "sfx": "pop",
+  "opts": {
+   "pitch": "A5",
+   "gain": 0.6
+  }
+ },
+ {
+  "beat": 30,
+  "t": 14.0646,
+  "label": "tombol ditekan",
+  "sfx": "bell",
+  "opts": {
+   "pitch": "D6"
+  }
+ }
+]
