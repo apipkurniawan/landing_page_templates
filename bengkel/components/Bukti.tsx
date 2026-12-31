@@ -1,4 +1,10 @@
+import Image from "next/image";
+import busiBaru from "@/public/part/busi-baru.jpg";
+import busiBekas from "@/public/part/busi-bekas.jpg";
 import { Kepala } from "./Kepala";
+
+// Gambar busi dari Unsplash (https://unsplash.com/license), rasio 5:6:
+// bekas oleh shraga kopstein (@sfkopstein), baru oleh ObjectType RAW (@objecttyperaw, render 3D).
 
 // Isi berkas di bagian ini adalah contoh, dan ditandai "Contoh" di halaman.
 const CEK = [
@@ -66,23 +72,16 @@ export function Bukti() {
             <p className="ket">Contoh percakapan</p>
           </article>
           <article className="kertas k4">
-            <svg viewBox="0 0 260 150" role="img" aria-label="Kampas rem lama yang sudah tipis di samping kampas baru">
-              <rect width="260" height="150" rx="10" fill="#E3ECE7" />
-              <g>
-                <rect x="26" y="52" width="88" height="14" rx="4" fill="#46766A" />
-                <rect x="34" y="66" width="72" height="8" rx="2" fill="#0B0B0C" />
-              </g>
-              <g>
-                <rect x="146" y="52" width="88" height="14" rx="4" fill="#46766A" />
-                <rect x="154" y="66" width="72" height="34" rx="3" fill="#0B0B0C" />
-              </g>
-              <text x="70" y="126" textAnchor="middle" fontSize="14" fontWeight="600" fill="#12332D">
-                Lama
-              </text>
-              <text x="190" y="126" textAnchor="middle" fontSize="14" fontWeight="600" fill="#12332D">
-                Baru
-              </text>
-            </svg>
+            <div className="banding">
+              <figure>
+                <Image src={busiBekas} alt="Tumpukan busi bekas yang gosong dan berkarat" placeholder="blur" sizes="(max-width: 700px) 45vw, 220px" />
+                <figcaption className="bekas">Bekas</figcaption>
+              </figure>
+              <figure>
+                <Image src={busiBaru} alt="Busi baru yang masih mengilap" placeholder="blur" sizes="(max-width: 700px) 45vw, 220px" />
+                <figcaption>Baru</figcaption>
+              </figure>
+            </div>
             <h3>Part lama Anda pulang bersama Anda</h3>
           </article>
           <article className="kertas k5 lime">

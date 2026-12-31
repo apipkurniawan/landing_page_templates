@@ -289,8 +289,12 @@ legend { padding: 0; margin-bottom: 14px; font-size: 20px; font-weight: 600; let
 .chat { width: fit-content; max-width: 92%; margin-top: 14px; padding: 12px 15px; border-radius: 17px 17px 17px 5px; background: #1F2A26; font-size: 15.5px; line-height: 1.4; }
 .chat.balas { margin: 8px 0 0 auto; border-radius: 17px 17px 5px 17px; background: var(--lime); color: var(--ink); }
 .k4 { padding: 14px 14px 20px; }
-.k4 svg { width: 100%; height: auto; }
 .k4 h3 { margin: 16px 8px 0; }
+.banding { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.banding figure { position: relative; margin: 0; }
+.banding img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.banding figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 13px; border-radius: 99px; font-size: 15px; font-weight: 600; background: var(--lime); color: var(--ink); }
+.banding .bekas { background: var(--star); }
 .kertas.lime { padding: 30px 32px 32px; border-radius: 26px; background: var(--lime); }
 .lime.kertas::before { display: none; }
 .besar { font-size: clamp(64px, 7.6vw, 104px); font-weight: 600; line-height: .95; letter-spacing: -.06em; margin: 10px 0 14px; }
