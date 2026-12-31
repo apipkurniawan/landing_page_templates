@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { ID_LAYANAN, LAYANAN, type IdLayanan } from "@/lib/bengkel";
 import { lama, rupiah } from "@/lib/format";
+import { FotoLayanan } from "./FotoLayanan";
 import { Kepala } from "./Kepala";
-import { SAMPUL } from "./SampulLayanan";
 
 const KARTU: Record<IdLayanan, { judul?: string; isi: ReactNode }> = {
   oli: { isi: "Oli mesin baru, baut dan saringan diperiksa." },
@@ -25,7 +25,7 @@ export function Layanan() {
         <ul className="layanan">
           {ID_LAYANAN.map((id) => (
             <li key={id}>
-              {SAMPUL[id]}
+              <FotoLayanan id={id} />
               <h3>{KARTU[id].judul ?? LAYANAN[id].nama}</h3>
               <p>{KARTU[id].isi}</p>
               <div className="harga">
