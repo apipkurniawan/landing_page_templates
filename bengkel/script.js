@@ -2,7 +2,7 @@
    DATA BENGKEL: ganti bagian ini dengan data klien
    ============================================================ */
 const BENGKEL = {
-  nama: "Setelan Motor",
+  nama: "My Bengkel",
   // Format internasional tanpa tanda +, contoh: "62812xxxxxxx".
   // Selama kosong, tombol membuka WhatsApp dan meminta pengunjung memilih kontak.
   whatsapp: "",

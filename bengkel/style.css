@@ -111,7 +111,7 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
 .nav.wrap { background: #fff; max-width: none; padding-inline: max(var(--gut), calc((100% - var(--cw)) / 2)); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .nav nav { display: flex; align-items: center; gap: 8px; }
-.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 27px; font-weight: 600; letter-spacing: -.045em; text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 27px; font-weight: 600; letter-spacing: -.045em; text-decoration: none; white-space: nowrap; }
 .logo svg { width: 30px; height: 30px; }
 
 /* Hero */
@@ -333,8 +333,8 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
 .kaki nav a { padding: 4px 0; text-decoration: none; }
 .kaki nav a:hover { color: var(--lime); }
 .tanda { container-type: inline-size; display: flex; align-items: center; margin: 26px 0 10px; color: var(--lime); }
-.tanda svg { flex: none; width: 18cqw; height: 18cqw; }
-.tanda span { font-size: 26.6cqw; font-weight: 600; line-height: 1; letter-spacing: -.055em; }
+.tanda svg { flex: none; width: 13cqw; height: 13cqw; margin-right: 1.5cqw; }
+.tanda span { font-size: 18cqw; white-space: nowrap; font-weight: 600; line-height: 1; letter-spacing: -.055em; }
 .hak { font-size: 14.5px; color: var(--t3); }
 
 /* Bar mobile */
@@ -361,11 +361,11 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
   :root { --gut: 20px; }
   body { font-size: 16.5px; }
   .nav.wrap { height: 68px; padding-inline: 14px; }
-  .logo { font-size: 22px; gap: 6px; }
-  .logo svg { width: 25px; height: 25px; }
+  .logo { font-size: 19.5px; gap: 6px; }
+  .logo svg { width: 24px; height: 24px; }
   .nav nav { gap: 6px; }
-  .btn-2 { height: 42px; padding: 0 12px; font-size: 14px; }
-  .nav .btn-s { height: 42px; padding: 0 14px; font-size: 14px; border-radius: 13px; }
+  .btn-2 { height: 42px; padding: 0 10px; font-size: 13.5px; }
+  .nav .btn-s { height: 42px; padding: 0 12px; font-size: 13.5px; border-radius: 13px; }
   .nav .btn-s i { display: none; }
   .hero { padding-top: 10px; }
   .kepala p, .surat > p { font-size: 16.5px; }
@@ -438,7 +438,7 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
   .mbar b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.25; }
   .mbar small { font-size: 13px; color: var(--t3); }
 }
-@media (max-width: 359px) {
+@media (max-width: 374px) {
   .btn-2 { display: none; }
   .mbar small { display: none; }
 }
