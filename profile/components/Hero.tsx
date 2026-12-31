@@ -11,7 +11,7 @@ export function Hero() {
           Ceritakan ide website Anda, saya bangun <span className="hl">sampai online</span>
         </h1>
         <p className="sub">
-          Saya {PROFIL.nama}. Tampilannya saya rancang, sistemnya saya susun, dan Anda ikut mencobanya sebelum jadi.
+          Tampilannya saya rancang, sistemnya saya susun, dan Anda ikut mencobanya sebelum jadi.
         </p>
         <Panggung />
         <div className="ajak" id="ajak-hero">

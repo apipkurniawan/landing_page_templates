@@ -1,4 +1,5 @@
 import { PROFIL } from "@/lib/profil";
+import { TandaTangan } from "./TandaTangan";
 
 export function Surat() {
   return (
@@ -18,7 +19,11 @@ export function Surat() {
             Saya mengerjakan dua sisinya sekaligus, yaitu tampilan yang dilihat pelanggan Anda dan sistem yang bekerja di
             belakangnya. Jadi tombol yang enak ditekan juga tersambung ke data yang benar.
           </p>
-          <p className="paraf">{PROFIL.panggilan}</p>
+          <div className="paraf">
+            <TandaTangan />
+            {/* <b>{PROFIL.nama}</b>
+            <span>{PROFIL.peran}</span> */}
+          </div>
         </article>
       </div>
     </section>

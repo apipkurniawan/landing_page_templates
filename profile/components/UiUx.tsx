@@ -39,7 +39,7 @@ export function UiUx() {
                     <span>Nama</span>
                     <em>Dewi</em>
                     <span>Nomor WhatsApp</span>
-                    <em className="salah">0812 3456</em>
+                    <em className="salah">0812 9352 8605</em>
                     <small>Nomornya kurang lengkap. Tambahkan angka yang tertinggal.</small>
                     <span>Untuk berapa orang?</span>
                     <div>
