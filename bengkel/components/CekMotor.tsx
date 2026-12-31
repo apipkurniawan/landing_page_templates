@@ -57,12 +57,12 @@ export function CekMotor({ children }: { children: ReactNode }) {
         {/* <p className="petunjuk">Pilih satu titik untuk melihat apa yang kami cek</p> */}
         <div className="motor-kotak">
           {children}
-          {TITIK.map((t) => (
+          {TITIK.map((t, i) => (
             <button
               key={t.id}
               className="titik"
               type="button"
-              style={{ "--x": t.x, "--y": t.y } as CSSProperties}
+              style={{ "--x": t.x, "--y": t.y, "--i": i } as CSSProperties}
               aria-pressed={t === aktif}
               onClick={() => setAktif(t)}
             >

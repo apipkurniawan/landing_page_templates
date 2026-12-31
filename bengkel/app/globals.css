@@ -130,7 +130,7 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
 }
 .petunjuk { position: absolute; left: 32px; top: 24px; max-width: 200px; font-size: 15px; line-height: 1.35; color: var(--t2); }
 .motor-kotak { position: relative; }
-.motor { width: 100%; height: auto; }
+.motor { width: 100%; height: auto; overflow: visible; }
 .motor .roda { transform-origin: var(--cx) var(--cy); }
 .motor .oli { transform: translateY(80px); transition: transform .9s var(--out); }
 .motor .beam, .motor .api { opacity: 0; transition: opacity .3s; }
@@ -140,12 +140,32 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
 [data-part=lampu] .kaca { fill: var(--lime); }
 [data-part=busi] .api { opacity: 1; animation: percik .5s steps(2) 3; }
 [data-part=rem] .cakram circle:first-child { stroke: var(--lime); }
-[data-part=rantai] .rantai { stroke: var(--lime); animation: tarik .5s linear 6; }
+[data-part=rantai] .rantai { stroke: var(--lime); }
 [data-part=ban] .tapak { stroke: var(--lime); }
-[data-part=ban] .roda { animation: putar 2.4s var(--out); }
 @keyframes putar { to { transform: rotate(360deg); } }
 @keyframes tarik { to { stroke-dashoffset: -11; } }
 @keyframes percik { 50% { opacity: .1; } }
+
+/* Motor melaju: satu putaran roda (1,6 detik) sama dengan 584 satuan jalan, jadi ban tidak terlihat selip */
+.motor .laju { animation: datang 1.7s cubic-bezier(.2, .75, .3, 1) backwards; }
+.motor .roda { animation: putar 1.6s linear infinite; }
+.motor .gir { animation-duration: .88s; }
+.motor .jalan { animation: jalan-mundur 1.6s linear infinite; }
+.motor .rantai { animation: tarik .18s linear infinite; }
+.motor .bodi { transform-origin: 660px 350px; animation: ayun 1.3s ease-in-out infinite; }
+.motor .asap circle { opacity: 0; transform-origin: 158px 370px; animation: asap 1.8s ease-out infinite; }
+.motor .asap circle:nth-child(2) { animation-delay: .6s; }
+.motor .asap circle:nth-child(3) { animation-delay: 1.2s; }
+.titik { animation: muncul .4s calc(1.2s + var(--i) * 70ms) backwards; }
+@keyframes datang { from { transform: translateX(-960px); } }
+@keyframes jalan-mundur { to { transform: translateX(-584px); } }
+@keyframes ayun { 0%, 100% { transform: none; } 30% { transform: translateY(-4px) rotate(.35deg); } 55% { transform: translateY(1px); } 75% { transform: translateY(-2px) rotate(-.2deg); } }
+@keyframes asap { 0% { opacity: 0; transform: scale(.5); } 15% { opacity: .5; } 100% { opacity: 0; transform: translate(-120px, -34px) scale(3); } }
+@keyframes muncul { from { opacity: 0; } }
+/* titik Rem dipilih: motor berhenti dan bodinya menukik sebentar */
+[data-part=rem] :is(.roda, .jalan, .rantai) { animation-play-state: paused; }
+[data-part=rem] .bodi { animation: nukik .9s ease-out; }
+@keyframes nukik { 25% { transform: rotate(2.2deg); } 60% { transform: rotate(-.6deg); } }
 
 .titik { position: absolute; left: var(--x); top: var(--y); width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .titik::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(11,11,12,.55); transition: inset .25s var(--out), background .2s; }

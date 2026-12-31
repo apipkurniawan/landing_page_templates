@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
 
+const pusat = (x: number, y: number) => ({ "--cx": `${x}px`, "--cy": `${y}px` }) as CSSProperties;
+
+/** Motor yang melaju. Gerakannya (roda, jalan, bodi, asap) diatur di globals.css bagian "Motor melaju". */
 export function GambarMotor() {
   return (
     <svg
@@ -17,11 +20,20 @@ export function GambarMotor() {
           <path d="M362 292h120q22 0 22 22v22q0 34-34 34H372q-34 0-34-34v-20q0-24 24-24z" />
         </clipPath>
       </defs>
+      <path className="jalan" d="M-292 464H2044" stroke="#2B5A4F" strokeWidth="5" strokeDasharray="70 76" strokeLinecap="round" />
+
+      <g className="laju">
       <ellipse cx="452" cy="446" rx="350" ry="10" fill="#071C16" opacity=".6" />
       <path className="beam" d="M642 168L900 96v200L642 202z" fill="url(#sorot)" />
 
+      <g className="asap" fill="#CFDDD6">
+        <circle cx="158" cy="370" r="9" />
+        <circle cx="158" cy="370" r="9" />
+        <circle cx="158" cy="370" r="9" />
+      </g>
+
       {/* roda belakang */}
-      <g className="roda" style={{ "--cx": "255px", "--cy": "350px" } as CSSProperties}>
+      <g className="roda" style={pusat(255, 350)}>
         <circle cx="255" cy="350" r="80" fill="none" stroke="#050F0C" strokeWidth="26" />
         <circle
           className="tapak"
@@ -35,12 +47,12 @@ export function GambarMotor() {
         />
         <circle cx="255" cy="350" r="64" fill="none" stroke="#9DB7AD" strokeWidth="6" />
         <path d="M255 288v124M201.300 319l107.400 62M201.300 381l107.400-62" stroke="#9DB7AD" strokeWidth="7" />
+        <circle cx="255" cy="350" r="31" fill="#183D35" stroke="#CFDDD6" strokeWidth="7" strokeDasharray="6 4.820" />
       </g>
-      <circle cx="255" cy="350" r="31" fill="#183D35" stroke="#CFDDD6" strokeWidth="7" strokeDasharray="6 4.820" />
       <circle cx="255" cy="350" r="10" fill="#F6F4F1" />
 
       {/* roda depan */}
-      <g className="roda" style={{ "--cx": "660px", "--cy": "350px" } as CSSProperties}>
+      <g className="roda" style={pusat(660, 350)}>
         <circle cx="660" cy="350" r="80" fill="none" stroke="#050F0C" strokeWidth="26" />
         <circle
           className="tapak"
@@ -57,7 +69,7 @@ export function GambarMotor() {
       </g>
       <g className="cakram">
         <circle cx="660" cy="350" r="40" fill="none" stroke="#CFDDD6" strokeWidth="13" />
-        <circle cx="660" cy="350" r="40" fill="none" stroke="#12332D" strokeWidth="5" strokeDasharray="5 10.700" />
+        <circle className="roda" style={pusat(660, 350)} cx="660" cy="350" r="40" fill="none" stroke="#12332D" strokeWidth="5" strokeDasharray="5 10.700" />
       </g>
       <path d="M618 316q-16 24-8 50l19-6q-5-18 6-34z" fill="#F6F4F1" />
       <circle cx="660" cy="350" r="10" fill="#F6F4F1" />
@@ -66,13 +78,14 @@ export function GambarMotor() {
       <path d="M255 350L402 326" stroke="#F6F4F1" strokeWidth="15" strokeLinecap="round" />
       <path
         className="rantai"
-        d="M253 319L398 311M257 381L398 341"
+        d="M253 319L398 311M398 341L257 381"
         stroke="#A7BDB4"
         strokeWidth="6"
         strokeDasharray="7 4"
         fill="none"
       />
 
+      <g className="bodi">
       {/* rangka */}
       <path
         d="M558 176L494 356M558 176L372 226L398 322M372 226L230 196"
@@ -118,7 +131,7 @@ export function GambarMotor() {
         />
         <circle cx="458" cy="331" r="29" fill="#12332D" stroke="#CFDDD6" strokeWidth="5" />
         <circle cx="458" cy="331" r="12" fill="none" stroke="#6E9488" strokeWidth="4" />
-        <circle cx="398" cy="326" r="17" fill="#12332D" stroke="#CFDDD6" strokeWidth="6" strokeDasharray="5 3.900" />
+        <circle className="roda gir" style={pusat(398, 326)} cx="398" cy="326" r="17" fill="#12332D" stroke="#CFDDD6" strokeWidth="6" strokeDasharray="5 3.900" />
       </g>
 
       {/* garpu depan, spatbor */}
@@ -162,6 +175,8 @@ export function GambarMotor() {
       <ellipse cx="562" cy="62" rx="24" ry="13" fill="#050F0C" stroke="#CFDDD6" strokeWidth="4" />
       <path d="M606 154q30-6 40 10v40q-10 14-38 8-16-8-14-30 2-20 12-28z" fill="#0B0B0C" />
       <path className="kaca" d="M634 158q12 2 14 12v28q-3 10-14 11z" fill="#CFDDD6" />
+      </g>
+      </g>
     </svg>
   );
 }
