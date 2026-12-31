@@ -17,6 +17,15 @@ const CEK = [
   { nama: "Filter udara", aman: false },
 ];
 
+const CHAT = [
+  { isi: "Halo Kak, motornya sudah selesai dicek. Ada satu temuan di rem depan." },
+  { isi: "Piringan remnya tipis, 2,8 mm. Batasnya 3 mm. Mau sekalian diganti atau dicatat dulu?" },
+  { isi: "Kalau diganti sekarang, lama tidak?", balas: true },
+  { isi: "Tambah sekitar 30 menit. Biayanya kami tulis di nota dulu, baru dikerjakan." },
+  { isi: "Dicatat dulu, minggu depan saya balik.", balas: true },
+  { isi: "Siap, sudah dicatat di nota. Jangan lewat minggu depan ya, Kak." },
+];
+
 export function Bukti() {
   return (
     <section className="sec bone" id="bukti">
@@ -65,10 +74,15 @@ export function Bukti() {
           </article>
           <article className="kertas k3 gelap">
             <h3>Ada temuan di tengah jalan?</h3>
-            <p className="chat">
-              Halo Kak, piringan remnya tipis, 2,8 mm. Batasnya 3 mm. Mau sekalian diganti atau dicatat dulu?
-            </p>
-            <p className="chat balas">Dicatat dulu, minggu depan saya balik.</p>
+            <div className="layar">
+              <div className="gulir">
+                {CHAT.map((c) => (
+                  <p key={c.isi} className={c.balas ? "chat balas" : "chat"}>
+                    {c.isi}
+                  </p>
+                ))}
+              </div>
+            </div>
             <p className="ket">Contoh percakapan</p>
           </article>
           <article className="kertas k4">

@@ -286,8 +286,19 @@ legend { padding: 0; margin-bottom: 14px; font-size: 20px; font-weight: 600; let
 .pena { font: 500 26px/1.1 var(--hand); color: var(--pen); rotate: -2deg; }
 .kertas.gelap { background: var(--ink); color: #fff; border-radius: 22px; padding-bottom: 22px; }
 .gelap .ket { color: var(--t3); }
-.chat { width: fit-content; max-width: 92%; margin-top: 14px; padding: 12px 15px; border-radius: 17px 17px 17px 5px; background: #1F2A26; font-size: 15.5px; line-height: 1.4; }
-.chat.balas { margin: 8px 0 0 auto; border-radius: 17px 17px 5px 17px; background: var(--lime); color: var(--ink); }
+/* layar chat: isinya digulir bertahap ke bawah, lalu kembali ke atas; berhenti saat disentuh kursor */
+.layar { --tinggi: 218px; height: var(--tinggi); margin-top: 10px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 18px calc(100% - 18px), transparent); mask: linear-gradient(transparent, #000 18px calc(100% - 18px), transparent); }
+.gulir { padding-block: 14px; animation: gulir 17s cubic-bezier(.45, 0, .2, 1) infinite; }
+@media (hover: hover) { .k3:hover .gulir { animation-play-state: paused; } }
+@keyframes gulir {
+  0%, 16%, 100% { transform: none; }
+  21%, 38% { transform: translateY(calc((var(--tinggi) - 100%) * .34)); }
+  43%, 60% { transform: translateY(calc((var(--tinggi) - 100%) * .67)); }
+  65%, 93% { transform: translateY(calc(var(--tinggi) - 100%)); }
+}
+.chat { width: fit-content; max-width: 92%; margin-top: 8px; padding: 12px 15px; border-radius: 17px 17px 17px 5px; background: #1F2A26; font-size: 15.5px; line-height: 1.4; }
+.chat:first-child { margin-top: 0; }
+.chat.balas { margin-left: auto; border-radius: 17px 17px 5px 17px; background: var(--lime); color: var(--ink); }
 .k4 { padding: 14px 14px 20px; }
 .k4 h3 { margin: 16px 8px 0; }
 .banding { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -473,6 +484,8 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
+  /* tanpa gerakan: seluruh chat ditampilkan */
+  .layar { height: auto; -webkit-mask: none; mask: none; }
   /* tanpa gerakan: satu deret logo yang diam, turun baris bila tidak muat */
   .merek__jalan { -webkit-mask: none; mask: none; }
   .merek__run { width: auto; justify-content: center; padding-inline: var(--gut); }
