@@ -15,13 +15,26 @@ export function Merek() {
     <section className="merek" aria-label="Merek yang kami tangani">
       <div className="wrap">
         <p>Biasa kami tangani</p>
-        <ul>
-          {MEREK.map((m) => (
-            <li key={m.file}>
-              <Image src={`/merek/${m.file}.svg`} alt={m.nama} width={m.lebar} height={m.tinggi} />
-            </li>
-          ))}
-        </ul>
+        <div className="merek__jalan">
+          <div className="merek__run">
+            {/* tiga salinan supaya putarannya tidak terputus; hanya yang pertama dibaca pembaca layar */}
+            {[0, 1, 2].map((n) => (
+              <ul key={n} aria-hidden={n > 0 || undefined}>
+                {MEREK.map((m) => (
+                  <li key={m.file}>
+                    <Image
+                      src={`/merek/${m.file}.svg`}
+                      alt={n === 0 ? m.nama : ""}
+                      width={m.lebar}
+                      height={m.tinggi}
+                      loading="eager"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
