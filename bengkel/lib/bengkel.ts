@@ -13,7 +13,7 @@ export const BENGKEL = {
   peta: "", // tautan Google Maps; kalau kosong, dibuat dari alamat
   zonaWaktu: "Asia/Jakarta",
   // [buka, tutup] dalam jam; null = libur. Urutan: Minggu ... Sabtu
-  jam: [null, [8, 17], [8, 17], [8, 17], [8, 17], [8, 17], [8, 17]] as readonly JamBuka[],
+  jam: [[8, 17], [8, 17], [8, 17], [8, 17], [8, 17], null, [8, 17]] as readonly JamBuka[],
   // Tampil sesaat sebelum status buka/tutup dihitung di browser. Samakan dengan "jam".
   ringkasanJam: "Buka Senin sampai Sabtu, 08.00-17.00",
 };
