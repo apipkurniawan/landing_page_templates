@@ -197,12 +197,28 @@ mark { background: linear-gradient(transparent 55%, var(--marker) 55%); color: v
 .harga b { font-size: 16.5px; font-weight: 600; color: var(--ink); }
 
 /* Langkah */
-.langkah { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: l; }
+.langkah { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sela); counter-reset: l; --sela: 36px; }
 .langkah li { position: relative; padding: 24px 24px 26px; border-radius: 26px; background: #fff; box-shadow: var(--sh-card); counter-increment: l; }
 .langkah li::after { content: counter(l); position: absolute; right: 24px; top: 16px; font-size: 38px; font-weight: 500; letter-spacing: -.04em; color: rgba(11,11,12,.16); }
-.langkah li + li::before { content: ""; position: absolute; right: 100%; top: 60px; width: 18px; border-top: 2px dashed var(--g400); }
+/* garis putus-putus antarkartu, berjalan ke langkah berikutnya */
+.langkah li + li::before { content: ""; position: absolute; right: 100%; top: 57px; width: var(--sela); height: 3px; background: linear-gradient(90deg, var(--g600) 7px, transparent 0) 0 0 / 12px 100%; animation: garis-x .8s linear infinite; }
+@keyframes garis-x { to { background-position: 12px 0; } }
+@keyframes garis-y { to { background-position: 0 12px; } }
 .langkah i { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; background: var(--ink); color: var(--lime); }
 .langkah svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* ikon bergerak bergiliran: satu putaran 6 detik, tiap langkah kebagian 1,5 detik */
+.gerak-cek { animation: ikon-cek 6s ease-in-out infinite; }
+.gerak-nota { animation: ikon-nota 6s 1.5s ease-in-out infinite; }
+.gerak-nota .tulis { stroke-dasharray: 1 2; animation: ikon-tulis 6s 1.5s ease-out infinite; }
+.gerak-nota .tulis + .tulis { animation-name: ikon-tulis-2; }
+.gerak-putar { transform-origin: 72% 28%; animation: ikon-putar 6s 3s ease-in-out infinite; }
+.gerak-kunci { animation: ikon-kunci 6s 4.5s ease-in-out infinite; }
+@keyframes ikon-cek { 0%, 25%, 100% { transform: none; } 6% { transform: translate(-5px, -4px); } 13% { transform: translate(5px, -5px); } 19% { transform: translate(4px, 4px); } }
+@keyframes ikon-nota { 0%, 25%, 100% { transform: none; } 3% { transform: translateY(-5px); } 8% { transform: none; } }
+@keyframes ikon-tulis { 0%, 6% { stroke-dashoffset: 1.02; } 14%, 100% { stroke-dashoffset: 0; } }
+@keyframes ikon-tulis-2 { 0%, 14% { stroke-dashoffset: 1.02; } 22%, 100% { stroke-dashoffset: 0; } }
+@keyframes ikon-putar { 0%, 25%, 100% { transform: none; } 5%, 15% { transform: rotate(-24deg); } 10%, 20% { transform: rotate(14deg); } }
+@keyframes ikon-kunci { 0%, 100% { transform: rotate3d(1, 1, 0, 0deg); } 4% { transform: translate(3px, 3px) rotate3d(1, 1, 0, 0deg); } 20% { transform: translate(3px, 3px) rotate3d(1, 1, 0, 360deg); } 25%, 99.99% { transform: rotate3d(1, 1, 0, 360deg); } }
 .langkah h3 { margin-top: 22px; font-size: 23px; letter-spacing: -.03em; }
 .langkah p { margin-top: 5px; font-size: 16px; color: var(--lt); text-wrap: balance; }
 .langkah .puncak { background: var(--lime); }
@@ -346,7 +362,7 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
 
 @media (max-width: 1100px) {
   .langkah { grid-template-columns: 1fr 1fr; }
-  .langkah li + li::before { display: none; }
+  .langkah li:nth-child(3)::before { display: none; }
 }
 @media (max-width: 900px) {
   :root { --gut: 28px; }
@@ -404,7 +420,9 @@ details p { max-width: 700px; padding: 0 26px 24px; color: var(--lt); text-wrap:
   .harga { flex-direction: column; gap: 0; margin-inline: 6px; padding-top: 10px; font-size: 14px; }
   .harga b { font-size: 15.5px; }
 
-  .langkah { grid-template-columns: 1fr; gap: 14px; }
+  .langkah { grid-template-columns: 1fr; --sela: 30px; }
+  .langkah li:nth-child(3)::before { display: block; }
+  .langkah li + li::before { right: auto; left: 47px; top: auto; bottom: 100%; width: 3px; height: var(--sela); background: linear-gradient(var(--g600) 7px, transparent 0) 0 0 / 100% 12px; animation-name: garis-y; }
   .langkah li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 18px 48px 18px 16px; border-radius: 24px; }
   .langkah li::after { right: 18px; top: 12px; font-size: 26px; }
   .langkah i { width: 64px; height: 64px; }
